@@ -1,0 +1,43 @@
+[ {
+  "vin" : "XTA21099765432167",
+  "brand" : "Lada",
+  "model" : "Vesta",
+  "year" : 2023,
+  "price" : 850000,
+  "status" : "AVAILABLE"
+}, {
+  "vin" : "1G1BL52P7TR115520",
+  "brand" : "Ladaa",
+  "model" : "Vestaa",
+  "year" : 2001,
+  "price" : 100000,
+  "status" : "LEASED"
+}, {
+  "vin" : "XTA21099765432101",
+  "brand" : "L",
+  "model" : "V",
+  "year" : 2002,
+  "price" : 100000,
+  "status" : "AVAILABLE"
+}, {
+  "vin" : "XTA21099765432102",
+  "brand" : "L",
+  "model" : "V",
+  "year" : 2023,
+  "price" : 1000,
+  "status" : "LEASED"
+}, {
+  "vin" : "1G1BL52P7TR115527",
+  "brand" : "L",
+  "model" : "V",
+  "year" : 2003,
+  "price" : 1000,
+  "status" : "LEASED"
+}, {
+  "vin" : "XTA21099765432109",
+  "brand" : "Kia",
+  "model" : "Rio",
+  "year" : 2015,
+  "price" : 400000.00,
+  "status" : "AVAILABLE"
+} ]
