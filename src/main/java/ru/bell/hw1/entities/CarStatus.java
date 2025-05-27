@@ -1,12 +1,12 @@
-package ru.bell.entities;
+package ru.bell.hw1.entities;
 
-public enum ContractStatus {
-    ACTIVE("Активен"),
-    CLOSED("Закрыт");
+public enum CarStatus {
+    AVAILABLE("Доступен"),
+    LEASED("В лизинге");
 
     private final String description;
 
-    ContractStatus(String description) {
+    CarStatus(String description) {
         this.description = description;
     }
 

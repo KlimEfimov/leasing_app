@@ -1,4 +1,4 @@
-package ru.bell.util;
+package ru.bell.hw1.util;
 
 import java.math.BigDecimal;
 

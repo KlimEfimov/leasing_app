@@ -1,13 +1,13 @@
-package ru.bell;
+package ru.bell.hw1;
 
-import ru.bell.menus.MainMenu;
-import ru.bell.util.Constants;
+import ru.bell.hw1.menus.MainMenu;
+import ru.bell.hw1.util.Constants;
 
 import java.util.Scanner;
 
 public class LeasingConsoleApp {
 
-    private final Scanner scanner = new Scanner(System.in);
+    private final static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         new LeasingConsoleApp().run();
@@ -15,9 +15,9 @@ public class LeasingConsoleApp {
 
     private void run() {
         while (true) {
-            MainMenu mainMenu = new MainMenu(scanner);
+            MainMenu mainMenu = new MainMenu();
             mainMenu.showMainMenu();
-            int choice = readUserChoice(scanner);
+            int choice = readUserChoice();
             mainMenu.processMainMenu(choice);
         }
     }
@@ -31,7 +31,7 @@ public class LeasingConsoleApp {
 //        }
 //    }
 
-    public static int readUserChoice(Scanner scanner) {
+    public static int readUserChoice() {
         String input = scanner.nextLine();
         if (input.matches(Constants.POSITIVE_INT)) return Integer.parseInt(input);
         else {

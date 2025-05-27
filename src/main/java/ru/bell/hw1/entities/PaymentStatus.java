@@ -1,4 +1,4 @@
-package ru.bell.entities;
+package ru.bell.hw1.entities;
 
 public enum PaymentStatus {
     PAID("Оплачен"),

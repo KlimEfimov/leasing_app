@@ -1,43 +1,56 @@
-package ru.bell.menus;
+package ru.bell.hw1.menus;
 
-import ru.bell.LeasingConsoleApp;
-import ru.bell.entities.Client;
-import ru.bell.util.Constants;
+import ru.bell.hw1.LeasingConsoleApp;
+import ru.bell.hw1.entities.Client;
+import ru.bell.hw1.services.ClientSearchService;
+import ru.bell.hw1.services.ClientService;
 
 import java.util.List;
-import java.util.Scanner;
-import java.util.stream.Collectors;
 
-public class ClientSearchService {
+public class ClientMenu {
 
-    private final List<Client> clients;
-    private final Scanner scanner;
-    private final ClientMenu menu;
+    private final ClientService clientService = new ClientService();
+    private final ClientSearchService clientSearchService = new ClientSearchService(clientService);
 
-    public ClientSearchService(List<Client> clients, Scanner scanner, ClientMenu menu) {
-        this.clients = clients;
-        this.scanner = scanner;
-        this.menu = menu;
-    }
-
-    public void showSearchMenu() {
+    public void showClientMenu() {
         while (true) {
-            System.out.println("\nПоиск клиентов");
-            System.out.println("1. Поиск по ФИО");
-            System.out.println("2. Поиск по паспорту");
+            System.out.println("\nУправление клиентами");
+            System.out.println("1. Добавить клиента");
+            System.out.println("2. Список клиентов");
+            System.out.println("3. Поиск по ФИО/паспорту");
             System.out.println("0. Назад");
-            System.out.print("Выберите критерий поиска: ");
-            int choice = LeasingConsoleApp.readUserChoice(scanner);
+            System.out.print("Выберите действие: ");
+
+            int choice = LeasingConsoleApp.readUserChoice();
+
             switch (choice) {
-                case 1 -> printSearchResults(searchByName(menu.setName()));
-                case 2 -> printSearchResults(searchByPassport(menu.setPassport()));
+                case 1 -> clientService.addClient();
+                case 2 -> clientService.listAllClients();
+                case 3 -> showClientSearchMenu();
                 case 0 -> { return; }
                 default -> System.out.println("Неверный выбор!");
             }
         }
     }
 
-    public Client showSearchMenuForContracts() {
+    public void showClientSearchMenu() {
+        while (true) {
+            System.out.println("\nПоиск клиентов");
+            System.out.println("1. Поиск по ФИО");
+            System.out.println("2. Поиск по паспорту");
+            System.out.println("0. Назад");
+            System.out.print("Выберите критерий поиска: ");
+            int choice = LeasingConsoleApp.readUserChoice();
+            switch (choice) {
+                case 1 -> printSearchResults(clientSearchService.searchByName());
+                case 2 -> printSearchResults(clientSearchService.searchByPassport());
+                case 0 -> { return; }
+                default -> System.out.println("Неверный выбор!");
+            }
+        }
+    }
+
+    public Client showClientSearchMenuForContracts() {
         List<Client> clientList;
         Client client = null;
         while (client == null) {
@@ -46,15 +59,15 @@ public class ClientSearchService {
             System.out.println("2. Поиск по ФИО");
             System.out.println("3. Поиск по ID");
             System.out.print("Выберите критерий поиска: ");
-            int choice = LeasingConsoleApp.readUserChoice(scanner);
+            int choice = LeasingConsoleApp.readUserChoice();
             switch (choice) {
                 case 1 -> {
-                    clientList = searchByPhone(menu.setPhone());
+                    clientList = clientSearchService.searchByPhone();
                     if (!clientList.isEmpty()) client = clientList.getFirst();
                     else System.out.println("Пользователь с таким телефоном не найден.");
                 }
                 case 2 -> {
-                    clientList = searchByName(menu.setName());
+                    clientList = clientSearchService.searchByName();
                     if (!clientList.isEmpty()) {
                         if (clientList.size() == 1) client = clientList.getFirst();
                         else {
@@ -64,7 +77,7 @@ public class ClientSearchService {
                     } else System.out.println("Пользователи с таким именем не найдены.");
                 }
                 case 3 -> {
-                    clientList = searchByID(requestID());
+                    clientList = clientSearchService.searchByID();
                     if (!clientList.isEmpty()) client = clientList.getFirst();
                     else System.out.println("Пользователь с таким ID не найден.");
                 }
@@ -74,47 +87,11 @@ public class ClientSearchService {
         return client;
     }
 
-    public List<Client> searchByName(String name) {
-        return clients.stream()
-                .filter(client -> client.getName().equalsIgnoreCase(name))
-                .collect(Collectors.toList());
-    }
-
-    public List<Client> searchByPhone(String phone) {
-        return clients.stream()
-                .filter(client -> client.getPhone().equals(phone))
-                .collect(Collectors.toList());
-    }
-
-    public List<Client> searchByID(long id) {
-        return clients.stream()
-                .filter(client -> client.getId() == id)
-                .collect(Collectors.toList());
-    }
-
-    private long requestID() {
-        String input = "";
-        long id = -1;
-        while (id == -1) {
-            System.out.print("Введите ID: ");
-            input = scanner.nextLine().trim();
-            if (!input.matches(Constants.POSITIVE_INT)) System.out.println("Неверный ввод, введите число");
-            else id = Long.parseLong(input);
-        }
-        return id;
-    }
-
-    public List<Client> searchByPassport(String passport) {
-        return clients.stream()
-                .filter(client -> client.getPassport().equals(passport))
-                .collect(Collectors.toList());
-    }
-
     private int requestIndex(int size) {
         int choice = -1;
         while (choice == -1) {
             System.out.println("Введите номер пользователя из списка: ");
-            choice = LeasingConsoleApp.readUserChoice(scanner);
+            choice = LeasingConsoleApp.readUserChoice();
             if ((choice > size || choice < 1) && choice != -1) {
                 System.out.println("Выберите номер из списка");
                 choice = -1;

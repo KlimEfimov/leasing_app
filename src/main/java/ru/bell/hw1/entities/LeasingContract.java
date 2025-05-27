@@ -1,6 +1,6 @@
-package ru.bell.entities;
+package ru.bell.hw1.entities;
 
-import ru.bell.menus.ContractMenu;
+import ru.bell.hw1.services.ContractService;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -100,7 +100,7 @@ public class LeasingContract {
             sb.append(i).append(". ").append(payments.get(i - 1).getAmount()).append(" ₽ [").append(payments.get(i - 1).getStatus().getDescription()).append("]\n");
         }
 
-        return "=== ДОГОВОР " + ContractMenu.generateFileName(id) + " ===\n"
+        return "=== ДОГОВОР " + ContractService.generateFileName(id) + " ===\n"
                 + "Клиент: \nФИО: " + client.getName()
                 + "\nID: " + client.getId()
                 + "\nТелефон: " + client.getPhone()
@@ -118,6 +118,6 @@ public class LeasingContract {
     }
 
     public String toShortString() {
-        return ContractMenu.generateFileName(id) + ". ФИО: " + client.getName() + ", VIN: " + car.getVin();
+        return ContractService.generateFileName(id) + ". ФИО: " + client.getName() + ", VIN: " + car.getVin();
     }
 }

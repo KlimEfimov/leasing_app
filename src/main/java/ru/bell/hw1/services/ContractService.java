@@ -1,55 +1,35 @@
-package ru.bell.menus;
+package ru.bell.hw1.services;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import ru.bell.LeasingConsoleApp;
-import ru.bell.entities.*;
-import ru.bell.util.Constants;
+import ru.bell.hw1.LeasingConsoleApp;
+import ru.bell.hw1.entities.*;
+import ru.bell.hw1.menus.ClientMenu;
+import ru.bell.hw1.repositories.CarRepository;
+import ru.bell.hw1.repositories.ClientRepository;
+import ru.bell.hw1.repositories.ContractRepository;
+import ru.bell.hw1.util.Constants;
 
-import java.io.File;
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.Scanner;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
-public class ContractMenu {
+public class ContractService {
 
-    private final Scanner scanner;
+    private final ContractRepository contractRepository = new ContractRepository();
+    private final CarRepository carRepository = new CarRepository();
+    private final ClientRepository clientRepository = new ClientRepository();
 
-    private final List<LeasingContract> contracts = loadContractsFromFiles();
-    private final List<Car> cars = CarMenu.loadCarsFromFile();
+    private final Scanner scanner = new Scanner(System.in);
+    private final List<Car> cars = carRepository.loadEntitiesFromFile();
+    private final List<Client> clients = clientRepository.loadEntitiesFromFile();
+    private final List<LeasingContract> contracts = contractRepository.loadContractsFromFiles();
 
-    public ContractMenu(Scanner scanner) {
-        this.scanner = scanner;
-    }
 
-    public void showContractMenu() {
-        while (true) {
-            System.out.println("\nУправление договорами");
-            System.out.println("1. Создать договор");
-            System.out.println("2. Активные договоры");
-            System.out.println("3. История по клиенту");
-            System.out.println("0. Назад");
-            System.out.print("Выберите действие: ");
 
-            int choice = LeasingConsoleApp.readUserChoice(scanner);
-
-            switch (choice) {
-                case 1 -> createContract();
-                case 2 -> listActiveContracts();
-                case 3 -> historyByClient();
-                case 0 -> { return; }
-                default -> System.out.println("Неверный выбор!");
-            }
-        }
-    }
-
-    private LeasingContract createContract() {
+    public LeasingContract createContract() {
         LeasingContract contract = new LeasingContract();
         contract.setId(findLastContract() + 1);
         contract.setClient(requestClient());
@@ -60,15 +40,15 @@ public class ContractMenu {
         contract.setStatus(ContractStatus.ACTIVE);
         contract.setPayments(generatePayments(contract));
         setCarStatusToLeased(contract.getCar().getVin());
-        saveCarsToFile();
-        saveContractToFile(contract);
+        carRepository.saveEntitiesToFile(cars);
+        contractRepository.saveContractToFile(contract);
         System.out.println("Договор создан!");
         System.out.println("Номер: " + generateFileName(contract.getId()));
         System.out.println("График платежей (аннуитет): " + contract.getPayments().getFirst().getAmount() + "₽/мес.");
         return contract;
     }
 
-    private void listActiveContracts() {
+    public void listActiveContracts() {
         System.out.println("\nАктивные договоры: ");
         List<LeasingContract> activeContracts = contracts.stream()
                 .filter(c -> c.getStatus() == ContractStatus.ACTIVE)
@@ -76,9 +56,8 @@ public class ContractMenu {
         contractsLookup(activeContracts);
     }
 
-    private void historyByClient() {
+    public void historyByClient() {
         Client client = requestClient();
-
         List<LeasingContract> clientContracts = contracts.stream()
                 .filter(c -> c.getClient().equals(client))
                 .collect(Collectors.toList());
@@ -94,7 +73,7 @@ public class ContractMenu {
         int choice = -1;
         while (choice != 0) {
             System.out.println("Укажите номер контракта для просмотра подробной информации или 0 для возврата.");
-            choice = LeasingConsoleApp.readUserChoice(scanner);
+            choice = LeasingConsoleApp.readUserChoice();
             if (choice == 0) return;
             if (choice > contracts.size() || choice == -1) System.out.println("Введите номер одного из указанных договоров");
             else {
@@ -103,45 +82,8 @@ public class ContractMenu {
         }
     }
 
-    public static List<String> loadContractsNames() {
-        File contractsDir = new File(Constants.CONTRACTS_DIR_PATH);
-        return Arrays.stream(Objects.requireNonNull(contractsDir.list()))
-                .sorted()
-                .toList();
-    }
-
-    public static List<LeasingContract> loadContractsFromFiles() {
-        Path dir = Paths.get(Constants.CONTRACTS_DIR_PATH);
-        ObjectMapper objectMapper = new ObjectMapper();
-        List<LeasingContract> contracts = new ArrayList<>();
-        try (Stream<Path> fileStream = Files.list(dir)) {
-            List<File> files = fileStream.map(Path::toFile).collect(Collectors.toList());
-            for (File file : files) {
-                LeasingContract leasingContract = objectMapper.readValue(file, LeasingContract.class);
-                contracts.add(leasingContract);
-            }
-        } catch (IOException e) {
-            System.err.println("Ошибка при чтении файла: " + e.getMessage());
-            e.printStackTrace();
-        }
-        return contracts;
-    }
-
-    public static LeasingContract loadContractFromFile(String contractId) {
-        LeasingContract contract = null;
-        try {
-            ObjectMapper objectMapper = new ObjectMapper();
-            File file = Paths.get(Constants.CONTRACTS_DIR_PATH + contractId + ".json").toFile();
-            contract = objectMapper.readValue(file, LeasingContract.class);
-        } catch (IOException e) {
-            System.out.println("Ошибка при загрузке: " + e.getMessage());
-            e.printStackTrace();
-        }
-        return contract;
-    }
-
-    private static long findLastContract() {
-        List<String> contractsNames = loadContractsNames();
+    public long findLastContract() {
+        List<String> contractsNames = contractRepository.loadContractsNames();
         if (contractsNames.isEmpty()) return 0;
         else {
             String lastContractName = contractsNames.getLast().replaceAll(".json", "");
@@ -158,16 +100,15 @@ public class ContractMenu {
 
     private Client requestClient() {
         Client client = null;
-        ClientSearchService clientSearchService = new ClientSearchService(ClientMenu.loadClientsFromFile(), scanner, new ClientMenu(scanner));
+        ClientMenu clientMenu = new ClientMenu();
         while (client == null) {
-            client = clientSearchService.showSearchMenuForContracts();
+            client = clientMenu.showClientSearchMenuForContracts();
         }
         return client;
     }
 
     private Car requestCar() {
-        CarSearchService carSearchService = new CarSearchService(cars, scanner, new CarMenu(scanner));
-        List<Car> availableCars = carSearchService.searchByStatus(CarStatus.AVAILABLE);
+        List<Car> availableCars = cars.stream().filter(car -> car.getStatus() == CarStatus.AVAILABLE).collect(Collectors.toList());
         System.out.println("Доступны следующие автомобили: ");
         for (int i = 1; i <= availableCars.size(); i++) System.out.println(i + ". " + availableCars.get(i - 1));
         int carChoice = requestAvailableCar(availableCars.size());
@@ -178,7 +119,7 @@ public class ContractMenu {
         int choice = -1;
         while (choice == -1) {
             System.out.println("Выберите номер автомобиля: ");
-            choice = LeasingConsoleApp.readUserChoice(scanner);
+            choice = LeasingConsoleApp.readUserChoice();
             if (choice < 1 || choice > last) {
                 System.out.println("Неверный ввод, введите номер из списка");
                 choice = -1;
@@ -187,15 +128,11 @@ public class ContractMenu {
         return choice;
     }
 
-    private void setCarStatusToLeased(String vin) {
-        cars.stream().filter(car -> car.getVin().equals(vin)).forEach(car -> car.setStatus(CarStatus.LEASED));
-    }
-
     private int requestLeaseTerm() {
         int term = -1;
         while (term == -1) {
             System.out.println("Срок (мес.): ");
-            term = LeasingConsoleApp.readUserChoice(scanner);
+            term = LeasingConsoleApp.readUserChoice();
             if (term < Constants.MIN_LEASE_TERM || term > Constants.MAX_LEASE_TERM) {
                 System.out.println("Некорректный срок.");
                 term = -1;
@@ -270,30 +207,10 @@ public class ContractMenu {
         return payments;
     }
 
-    private void saveCarsToFile() {
-        try {
-            ObjectMapper mapper = new ObjectMapper();
-            mapper.enable(SerializationFeature.INDENT_OUTPUT);
-            File file = Paths.get(Constants.CARS_FILE_PATH).toFile();
-            mapper.writeValue(file, cars);
-            System.out.println("Автомобили успешно сохранен в файл!");
-        } catch (IOException e) {
-            System.out.println("Ошибка при сохранении: " + e.getMessage());
-            e.printStackTrace();
-        }
+    private void setCarStatusToLeased(String vin) {
+        cars.stream().filter(car -> car.getVin().equals(vin)).forEach(car -> car.setStatus(CarStatus.LEASED));
     }
 
-    public static void saveContractToFile(LeasingContract contract) {
-        try {
-            ObjectMapper mapper = new ObjectMapper();
-            mapper.enable(SerializationFeature.INDENT_OUTPUT);
-            String fullPath = Constants.CONTRACTS_DIR_PATH + generateFileName(contract.getId()) + ".json";
-            File file = new File(fullPath);
-            mapper.writeValue(file, contract);
-            System.out.println("Объект сохранён в файл: " + fullPath);
-        } catch (IOException e) {
-            System.out.println("Ошибка при сохранении: " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
 }
+
+

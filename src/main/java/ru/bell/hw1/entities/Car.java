@@ -1,4 +1,4 @@
-package ru.bell.entities;
+package ru.bell.hw1.entities;
 
 import java.math.BigDecimal;
 
@@ -20,15 +20,6 @@ public class Car {
         this.year = year;
         this.price = price;
         this.status = status;
-    }
-
-    public static void main(String[] args) {
-        Car car = new Car("XTA210997654322",
-                "Lada",
-                "Vesta",
-                2023,
-                new BigDecimal(1200000),
-                CarStatus.AVAILABLE);
     }
 
     public String getVin() {

@@ -1,8 +1,7 @@
-package ru.bell.menus;
+package ru.bell.hw1.services;
 
-import ru.bell.LeasingConsoleApp;
-import ru.bell.entities.Car;
-import ru.bell.entities.CarStatus;
+import ru.bell.hw1.entities.Car;
+import ru.bell.hw1.entities.CarStatus;
 
 import java.util.List;
 import java.util.Scanner;
@@ -10,42 +9,18 @@ import java.util.stream.Collectors;
 
 public class CarSearchService {
 
+    private final Scanner scanner = new Scanner(System.in);
+    private final CarService carService;
+
     private final List<Car> cars;
-    private final Scanner scanner;
-    private final CarMenu carMenu;
 
-    public CarSearchService(List<Car> cars, Scanner scanner, CarMenu menu) {
-        this.cars = cars;
-        this.scanner = scanner;
-        this.carMenu = menu;
+    public CarSearchService(CarService carService) {
+        this.carService = carService;
+        cars = carService.getCars();
     }
 
-    public void showSearchMenu() {
-        while (true) {
-            System.out.println("\nПоиск автомобилей");
-            System.out.println("1. Поиск по VIN");
-            System.out.println("2. Поиск по марке");
-            System.out.println("3. Поиск по модели");
-            System.out.println("4. Поиск по году выпуска");
-            System.out.println("5. Поиск по статусу");
-            System.out.println("0. Назад");
-            System.out.print("Выберите критерий поиска: ");
-
-            int choice = LeasingConsoleApp.readUserChoice(scanner);
-
-            switch (choice) {
-                case 1 -> printSearchResults(searchByVin(requestVin()));
-                case 2 -> printSearchResults(searchByBrand(carMenu.setBrand()));
-                case 3 -> printSearchResults(searchByModel(carMenu.setModel()));
-                case 4 -> printSearchResults(searchByYear(carMenu.setYear()));
-                case 5 -> printSearchResults(searchByStatus(requestStatus()));
-                case 0 -> { return; }
-                default -> System.out.println("Неверный выбор!");
-            }
-        }
-    }
-
-    public List<Car> searchByVin(String vin) {
+    public List<Car> searchByVin() {
+        String vin = requestVin();
         return cars.stream()
                 .filter(car -> car.getVin().toLowerCase().contains(vin))
                 .collect(Collectors.toList());
@@ -56,25 +31,29 @@ public class CarSearchService {
         return scanner.nextLine().trim().toLowerCase();
     }
 
-    public List<Car> searchByBrand(String brand) {
+    public List<Car> searchByBrand() {
+        String brand = carService.requestBrand();
         return cars.stream()
                 .filter(car -> car.getBrand().equalsIgnoreCase(brand))
                 .collect(Collectors.toList());
     }
 
-    public List<Car> searchByModel(String model) {
+    public List<Car> searchByModel() {
+        String model = carService.requestModel();
         return cars.stream()
                 .filter(car -> car.getModel().equalsIgnoreCase(model))
                 .collect(Collectors.toList());
     }
 
-    public List<Car> searchByYear(int year) {
+    public List<Car> searchByYear() {
+        int year = carService.requestYear();
         return cars.stream()
                 .filter(car -> car.getYear() == year)
                 .collect(Collectors.toList());
     }
 
-    public List<Car> searchByStatus(CarStatus status) {
+    public List<Car> searchByStatus() {
+        CarStatus status = requestStatus();
         return cars.stream()
                 .filter(car -> car.getStatus() == status)
                 .collect(Collectors.toList());
@@ -100,9 +79,5 @@ public class CarSearchService {
             }
         }
         return CarStatus.values()[choice - 1];
-    }
-
-    private void printSearchResults(List<Car> result) {
-        for (Car car : result) System.out.println(car);
     }
 }

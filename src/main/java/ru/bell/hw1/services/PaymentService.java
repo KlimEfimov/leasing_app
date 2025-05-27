@@ -1,11 +1,12 @@
-package ru.bell.menus;
+package ru.bell.hw1.services;
 
-import ru.bell.LeasingConsoleApp;
-import ru.bell.entities.ContractStatus;
-import ru.bell.entities.LeasingContract;
-import ru.bell.entities.Payment;
-import ru.bell.entities.PaymentStatus;
-import ru.bell.util.Constants;
+import ru.bell.hw1.LeasingConsoleApp;
+import ru.bell.hw1.entities.ContractStatus;
+import ru.bell.hw1.entities.LeasingContract;
+import ru.bell.hw1.entities.Payment;
+import ru.bell.hw1.entities.PaymentStatus;
+import ru.bell.hw1.repositories.ContractRepository;
+import ru.bell.hw1.util.Constants;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -13,35 +14,14 @@ import java.util.OptionalInt;
 import java.util.Scanner;
 import java.util.stream.IntStream;
 
-public class PaymentMenu {
+public class PaymentService {
 
-    private final Scanner scanner;
+    private final ContractRepository contractRepository = new ContractRepository();
 
-    public PaymentMenu(Scanner scanner) {
-        this.scanner = scanner;
-    }
+    private final Scanner scanner = new Scanner(System.in);
 
-    public void showPaymentMenu() {
-        while (true) {
-            System.out.println("\nУправление платежами");
-            System.out.println("1. Зарегистрировать платеж");
-            System.out.println("2. История платежей по договору");
-            System.out.println("0. Назад");
-            System.out.print("Выберите действие: ");
-
-            int choice = LeasingConsoleApp.readUserChoice(scanner);
-
-            switch (choice) {
-                case 1 -> registerPayment();
-                case 2 -> historyByContract();
-                case 0 -> { return; }
-                default -> System.out.println("Неверный выбор!");
-            }
-        }
-    }
-
-    private void registerPayment() {
-        LeasingContract contract = ContractMenu.loadContractFromFile(requestContractId());
+    public void registerPayment() {
+        LeasingContract contract = contractRepository.loadContractFromFile(requestContractId());
         if (contract.getStatus() == ContractStatus.CLOSED) System.out.println("Договор закрыт, все платежи по нему произведены.");
         else {
             int index = findCurrentContractPayment(contract);
@@ -56,13 +36,13 @@ public class PaymentMenu {
                     System.out.println("Поздравляем! Все платежи проведены!");
                     contract.setStatus(ContractStatus.CLOSED);
                 }
-                ContractMenu.saveContractToFile(contract);
+                contractRepository.saveContractToFile(contract);
             }
         }
     }
 
-    private void historyByContract() {
-        LeasingContract contract = ContractMenu.loadContractFromFile(requestContractId());
+    public void historyByContract() {
+        LeasingContract contract = contractRepository.loadContractFromFile(requestContractId());
         List<Payment> payments = contract.getPayments();
         for (int i = 1; i <= payments.size(); i++) {
             System.out.println(i + " месяц - " + payments.get(i - 1));
@@ -73,12 +53,12 @@ public class PaymentMenu {
         String contractId = "";
         while (contractId.isEmpty()) {
             System.out.println("Введите номер договора: ");
-            long choice = LeasingConsoleApp.readUserChoice(scanner);
+            long choice = LeasingConsoleApp.readUserChoice();
             if (choice > 99999) {
                 System.out.println("Неверный номер договора.");
             } else {
-                contractId = ContractMenu.generateFileName(choice);
-                if (!ContractMenu.loadContractsNames().contains(contractId + ".json")) {
+                contractId = ContractService.generateFileName(choice);
+                if (!contractRepository.loadContractsNames().contains(contractId + ".json")) {
                     System.out.println("Договора с таким номером не существует.");
                     contractId = "";
                 }
@@ -92,7 +72,7 @@ public class PaymentMenu {
         String input;
         while (amount.compareTo(requestedAmount) != 0) {
             System.out.println("Введите сумму или 0 для отмены платежа: ");
-            input = scanner.nextLine();
+            input = scanner.nextLine().replaceAll("\\s", "");
             if (!input.matches(Constants.POSITIVE_BIGDECIMAL)) System.out.println("Введите положительное число.");
             else {
                 amount = new BigDecimal(input.replaceAll(",", "."));
@@ -110,4 +90,5 @@ public class PaymentMenu {
                 .findFirst();
         return index.orElse(-1);
     }
+
 }

@@ -1,14 +1,6 @@
-package ru.bell.menus;
-
-import java.util.Scanner;
+package ru.bell.hw1.menus;
 
 public class MainMenu {
-
-    private final Scanner scanner;
-
-    public MainMenu(Scanner scanner) {
-        this.scanner = scanner;
-    }
 
     public void showMainMenu() {
         System.out.println("\nГлавное меню");
@@ -23,19 +15,19 @@ public class MainMenu {
     public void processMainMenu(int choice) {
         switch (choice) {
             case 1 -> {
-                CarMenu carMenu = new CarMenu(scanner);
+                CarMenu carMenu = new CarMenu();
                 carMenu.showCarMenu();
             }
             case 2 -> {
-                ClientMenu clientMenu = new ClientMenu(scanner);
+                ClientMenu clientMenu = new ClientMenu();
                 clientMenu.showClientMenu();
             }
             case 3 -> {
-                ContractMenu contractMenu = new ContractMenu(scanner);
+                ContractMenu contractMenu = new ContractMenu();
                 contractMenu.showContractMenu();
             }
             case 4 -> {
-                PaymentMenu paymentMenu = new PaymentMenu(scanner);
+                PaymentMenu paymentMenu = new PaymentMenu();
                 paymentMenu.showPaymentMenu();
             }
             case 0 -> System.exit(0);

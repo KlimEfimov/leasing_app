@@ -40,4 +40,11 @@
   "year" : 2015,
   "price" : 400000.00,
   "status" : "AVAILABLE"
+}, {
+  "vin" : "D1BL52P7TR1155272",
+  "brand" : "BMW",
+  "model" : "X5",
+  "year" : 2020,
+  "price" : 1000000,
+  "status" : "LEASED"
 } ]
