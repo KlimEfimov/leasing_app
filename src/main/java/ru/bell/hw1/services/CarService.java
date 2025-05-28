@@ -3,21 +3,40 @@ package ru.bell.hw1.services;
 import ru.bell.hw1.LeasingConsoleApp;
 import ru.bell.hw1.entities.Car;
 import ru.bell.hw1.entities.CarStatus;
-import ru.bell.hw1.repositories.AuxReposirory;
+import ru.bell.hw1.repositories.AuxRepository;
 import ru.bell.hw1.repositories.CarRepository;
 import ru.bell.hw1.util.Constants;
 
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Scanner;
+import java.util.concurrent.CompletableFuture;
 
 public class CarService {
-
     private final CarRepository carRepository = new CarRepository();
-    private final AuxReposirory auxReposirory = new AuxReposirory();
-
+    private final AuxRepository auxRepository = new AuxRepository();
     private final Scanner scanner = new Scanner(System.in);
-    private final List<Car> cars = carRepository.loadEntitiesFromFile();
+
+    private volatile List<Car> cars = null;
+    private volatile List<String> vins = null;
+    private volatile boolean isDataLoading = false;
+
+    public CompletableFuture<Void> loadData() {
+        if (isDataLoading) {
+            return CompletableFuture.completedFuture(null);
+        }
+        isDataLoading = true;
+        return CompletableFuture.allOf(
+                carRepository.getEntities()
+                        .thenAccept(loadedCars -> cars = loadedCars),
+                auxRepository.getCachedVins()
+                        .thenAccept(loadedVins -> vins = loadedVins)
+        ).whenComplete((res, ex) -> isDataLoading = false);
+    }
+
+    public boolean isDataLoading() {
+        return isDataLoading;
+    }
 
     public void addCar() {
         Car car = new Car(
@@ -28,14 +47,12 @@ public class CarService {
                 requestPrice(),
                 CarStatus.AVAILABLE);
         cars.add(car);
-        auxReposirory.saveVin(car.getVin());
-        carRepository.saveEntitiesToFile(cars);
+        auxRepository.setNewVin(car.getVin());
+        carRepository.setEntities(cars);
         System.out.println("Автомобиль добавлен! (Статус: доступен)");
     }
 
-    public void listAllCars() {
-        for (Car car : cars) System.out.println(car);
-    }
+    public void listAllCars() {for (Car car : cars) System.out.println(car);}
 
     private String requestVin() {
         String vin = "";
@@ -93,16 +110,10 @@ public class CarService {
     }
 
     private boolean isVinUnique(String vin) {
-        List<String> vins = auxReposirory.getVins();
         return !vins.contains(vin);
     }
 
     public static boolean isYearCorrect(int year) {
         return year >= Constants.MIN_MANUFACTURING_YEAR && year <= Constants.MAX_MANUFACTURING_YEAR;
     }
-
-    public List<Car> getCars() {
-        return cars;
-    }
-
 }

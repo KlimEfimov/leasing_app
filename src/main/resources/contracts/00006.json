@@ -1,0 +1,70 @@
+{
+  "id" : 6,
+  "car" : {
+    "vin" : "XTA21099765432101",
+    "brand" : "L",
+    "model" : "V",
+    "year" : 2002,
+    "price" : 100000,
+    "status" : "LEASED"
+  },
+  "client" : {
+    "id" : 8,
+    "name" : "John",
+    "passport" : "3333333333",
+    "phone" : "+79111311167"
+  },
+  "leaseTerm" : 12,
+  "initialPayment" : 30000,
+  "annualRate" : 11,
+  "status" : "ACTIVE",
+  "payments" : [ {
+    "id" : 6882147699713915141,
+    "amount" : 6186.72,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 6850541859593537150,
+    "amount" : 6186.72,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 1969637527470152053,
+    "amount" : 6186.72,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 674777502004958226,
+    "amount" : 6186.72,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 4396366349020037672,
+    "amount" : 6186.72,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 629569431090639927,
+    "amount" : 6186.72,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 5480170805663576100,
+    "amount" : 6186.72,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 7132284122811792143,
+    "amount" : 6186.72,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 6077012210683673361,
+    "amount" : 6186.72,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 2816769075585410166,
+    "amount" : 6186.72,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 6472945714152225679,
+    "amount" : 6186.72,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 6307018813208449768,
+    "amount" : 6186.72,
+    "status" : "NOT_PAID"
+  } ]
+}

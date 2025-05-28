@@ -13,6 +13,9 @@ public class CarMenu {
     private final CarSearchService carSearchService = new CarSearchService(carService);
 
     public void showCarMenu() {
+        carService.loadData();
+        carSearchService.loadData();
+
         while (true) {
             System.out.println("\nУправление автомобилями");
             System.out.println("1. Добавить автомобиль");
@@ -22,6 +25,10 @@ public class CarMenu {
             System.out.print("Выберите действие: ");
 
             int choice = LeasingConsoleApp.readUserChoice();
+            if (carService.isDataLoading()) {
+                System.out.println("Данные еще загружаются, пожалуйста, подождите...");
+                continue;
+            }
 
             switch (choice) {
                 case 1 -> carService.addCar();
@@ -43,9 +50,11 @@ public class CarMenu {
             System.out.println("5. Поиск по статусу");
             System.out.println("0. Назад");
             System.out.print("Выберите критерий поиска: ");
-
             int choice = LeasingConsoleApp.readUserChoice();
-
+            if (carSearchService.isDataLoading()) {
+                System.out.println("Данные еще загружаются, пожалуйста, подождите...");
+                continue;
+            }
             switch (choice) {
                 case 1 -> printSearchResults(carSearchService.searchByVin());
                 case 2 -> printSearchResults(carSearchService.searchByBrand());
@@ -61,5 +70,4 @@ public class CarMenu {
     private void printSearchResults(List<Car> result) {
         for (Car car : result) System.out.println(car);
     }
-
 }

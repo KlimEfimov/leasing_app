@@ -22,20 +22,11 @@ public class LeasingConsoleApp {
         }
     }
 
-//    public static int readUserChoice(Scanner scanner) {
-//        String input = scanner.nextLine();
-//        if (input.matches("\\d+")) return Integer.parseInt(input);
-//        else {
-//            System.out.println("Введите положительное число.");
-//            return -1;
-//        }
-//    }
-
     public static int readUserChoice() {
         String input = scanner.nextLine();
         if (input.matches(Constants.POSITIVE_INT)) return Integer.parseInt(input);
         else {
-//            System.out.println("Введите положительное число.");
+            System.out.println("Введите положительное число.");
             return -1;
         }
     }

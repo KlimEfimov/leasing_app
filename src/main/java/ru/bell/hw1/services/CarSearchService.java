@@ -2,25 +2,46 @@ package ru.bell.hw1.services;
 
 import ru.bell.hw1.entities.Car;
 import ru.bell.hw1.entities.CarStatus;
+import ru.bell.hw1.repositories.CarRepository;
 
 import java.util.List;
 import java.util.Scanner;
+import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 public class CarSearchService {
-
     private final Scanner scanner = new Scanner(System.in);
     private final CarService carService;
+    private final CarRepository carRepository = new CarRepository();
 
-    private final List<Car> cars;
+    private List<Car> cars = null;
+    private volatile boolean isDataLoading = false;
 
     public CarSearchService(CarService carService) {
         this.carService = carService;
-        cars = carService.getCars();
+    }
+
+    public CompletableFuture<Void> loadData() {
+        if (isDataLoading) {
+            return CompletableFuture.completedFuture(null);
+        }
+        isDataLoading = true;
+        return CompletableFuture.allOf(
+                carRepository.getEntities()
+                        .thenAccept(loadedCars -> cars = loadedCars)
+        ).whenComplete((res, ex) -> isDataLoading = false);
+    }
+
+    public boolean isDataLoading() {
+        return isDataLoading;
     }
 
     public List<Car> searchByVin() {
         String vin = requestVin();
+        if (cars == null) {
+            System.out.println("Данные еще загружаются, пожалуйста, подождите...");
+            return List.of();
+        }
         return cars.stream()
                 .filter(car -> car.getVin().toLowerCase().contains(vin))
                 .collect(Collectors.toList());

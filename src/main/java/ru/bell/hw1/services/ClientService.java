@@ -1,22 +1,43 @@
 package ru.bell.hw1.services;
 
 import ru.bell.hw1.entities.Client;
-import ru.bell.hw1.repositories.AuxReposirory;
+import ru.bell.hw1.repositories.AuxRepository;
 import ru.bell.hw1.repositories.ClientRepository;
 import ru.bell.hw1.util.Constants;
 
 import java.util.List;
 import java.util.Scanner;
+import java.util.concurrent.CompletableFuture;
 
 public class ClientService {
-
     private final ClientRepository clientRepository = new ClientRepository();
-    private final AuxReposirory auxReposirory = new AuxReposirory();
-
+    private final AuxRepository auxRepository = new AuxRepository();
     Scanner scanner = new Scanner(System.in);
-    private final List<Client> clients = clientRepository.loadEntitiesFromFile();
-    private long lastID = findLastId();
 
+    private List<Client> clients = null;
+    private List<String> passports = null;
+    private List<String> phones = null;
+    private long lastID;
+    private volatile boolean isDataLoading = false;
+
+    public CompletableFuture<Void> loadData() {
+        if (isDataLoading) {
+            return CompletableFuture.completedFuture(null);
+        }
+        isDataLoading = true;
+        return CompletableFuture.allOf(
+                clientRepository.getEntities()
+                        .thenAccept(loadedClients -> clients = loadedClients),
+                auxRepository.getCachedPassports()
+                        .thenAccept(loadedPassports -> passports = loadedPassports),
+                auxRepository.getCachedPhones()
+                        .thenAccept(loadedPhones -> phones = loadedPhones)
+        ).whenComplete((res, ex) -> isDataLoading = false);
+    }
+
+    public boolean isDataLoading() {
+        return isDataLoading;
+    }
 
     public void addClient() {
         String passport = "";
@@ -36,11 +57,12 @@ public class ClientService {
                 System.out.println("Клиент с таким номером уже зарегистрирован.");
             }
         }
+        lastID = findLastId();
         Client client = new Client(++lastID, name, passport, phone);
         clients.add(client);
-        clientRepository.saveEntitiesToFile(clients);
-        auxReposirory.savePassport(passport);
-        auxReposirory.savePhone(phone);
+        clientRepository.setEntities(clients);
+        auxRepository.setNewPassport(passport);
+        auxRepository.setNewPhone(phone);
         System.out.println("Клиент добавлен! (ID: " + lastID + ")");
     }
 
@@ -59,7 +81,6 @@ public class ClientService {
     }
 
     private boolean isPassportUnique(String passport) {
-        List<String> passports = auxReposirory.getPassports();
         return !passports.contains(passport);
     }
 
@@ -68,7 +89,6 @@ public class ClientService {
     }
 
     private boolean isPhoneUnique(String phoneNumber) {
-        List<String> phones = auxReposirory.getPhones();
         return !phones.contains(phoneNumber);
     }
 
@@ -101,9 +121,5 @@ public class ClientService {
             }
         }
         return phone;
-    }
-
-    public List<Client> getClients() {
-        return clients;
     }
 }

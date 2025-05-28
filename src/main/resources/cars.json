@@ -18,7 +18,7 @@
   "model" : "V",
   "year" : 2002,
   "price" : 100000,
-  "status" : "AVAILABLE"
+  "status" : "LEASED"
 }, {
   "vin" : "XTA21099765432102",
   "brand" : "L",
@@ -45,6 +45,20 @@
   "brand" : "BMW",
   "model" : "X5",
   "year" : 2020,
+  "price" : 1000000,
+  "status" : "LEASED"
+}, {
+  "vin" : "21099765432101FGH",
+  "brand" : "Audi",
+  "model" : "A",
+  "year" : 2011,
+  "price" : 500000,
+  "status" : "AVAILABLE"
+}, {
+  "vin" : "XTB21099765432101",
+  "brand" : "Niva",
+  "model" : "Niva",
+  "year" : 2005,
   "price" : 1000000,
   "status" : "LEASED"
 } ]

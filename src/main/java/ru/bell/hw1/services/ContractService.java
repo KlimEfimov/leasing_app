@@ -14,22 +14,43 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
+import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 public class ContractService {
-
     private final ContractRepository contractRepository = new ContractRepository();
     private final CarRepository carRepository = new CarRepository();
     private final ClientRepository clientRepository = new ClientRepository();
-
     private final Scanner scanner = new Scanner(System.in);
-    private final List<Car> cars = carRepository.loadEntitiesFromFile();
-    private final List<Client> clients = clientRepository.loadEntitiesFromFile();
-    private final List<LeasingContract> contracts = contractRepository.loadContractsFromFiles();
 
+    private List<Car> cars = null;
+    private List<Client> clients = null;
+    private List<LeasingContract> contracts = null;
+    private  List<String> contractsNames = null;
+    private volatile boolean isDataLoading = false;
 
+    public CompletableFuture<Void> loadData() {
+        if (isDataLoading) {
+            return CompletableFuture.completedFuture(null);
+        }
+        isDataLoading = true;
+        return CompletableFuture.allOf(
+                contractRepository.getEntities()
+                        .thenAccept(loadedContracts -> contracts = loadedContracts),
+                contractRepository.getCachedContractNames()
+                        .thenAccept(loadedContractNames -> contractsNames = loadedContractNames),
+                carRepository.getEntities()
+                        .thenAccept(loadedCars -> cars = loadedCars),
+                clientRepository.getEntities()
+                        .thenAccept(loadedClients -> clients = loadedClients)
+        ).whenComplete((res, ex) -> isDataLoading = false);
+    }
 
-    public LeasingContract createContract() {
+    public boolean isDataLoading() {
+        return isDataLoading;
+    }
+
+    public void createContract() {
         LeasingContract contract = new LeasingContract();
         contract.setId(findLastContract() + 1);
         contract.setClient(requestClient());
@@ -40,12 +61,11 @@ public class ContractService {
         contract.setStatus(ContractStatus.ACTIVE);
         contract.setPayments(generatePayments(contract));
         setCarStatusToLeased(contract.getCar().getVin());
-        carRepository.saveEntitiesToFile(cars);
-        contractRepository.saveContractToFile(contract);
+        carRepository.setEntities(cars);
+        contractRepository.setEntity(contract);
         System.out.println("Договор создан!");
         System.out.println("Номер: " + generateFileName(contract.getId()));
         System.out.println("График платежей (аннуитет): " + contract.getPayments().getFirst().getAmount() + "₽/мес.");
-        return contract;
     }
 
     public void listActiveContracts() {
@@ -65,7 +85,6 @@ public class ContractService {
             System.out.println("\nДоговоры клиента " + client.getName() + ": ");
             contractsLookup(clientContracts);
         } else System.out.println("Для указанного клиента нет заключенных договоров.");
-
     }
 
     private void contractsLookup(List<LeasingContract> contracts) {
@@ -83,7 +102,6 @@ public class ContractService {
     }
 
     public long findLastContract() {
-        List<String> contractsNames = contractRepository.loadContractsNames();
         if (contractsNames.isEmpty()) return 0;
         else {
             String lastContractName = contractsNames.getLast().replaceAll(".json", "");
@@ -210,7 +228,4 @@ public class ContractService {
     private void setCarStatusToLeased(String vin) {
         cars.stream().filter(car -> car.getVin().equals(vin)).forEach(car -> car.setStatus(CarStatus.LEASED));
     }
-
 }
-
-

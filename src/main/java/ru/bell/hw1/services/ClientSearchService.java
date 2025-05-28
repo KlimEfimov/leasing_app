@@ -1,22 +1,40 @@
 package ru.bell.hw1.services;
 
+import ru.bell.hw1.LeasingConsoleApp;
 import ru.bell.hw1.entities.Client;
+import ru.bell.hw1.repositories.ClientRepository;
 import ru.bell.hw1.util.Constants;
 
 import java.util.List;
 import java.util.Scanner;
+import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 public class ClientSearchService {
-
     private final Scanner scanner = new Scanner(System.in);
     private final ClientService clientService;
+    private final ClientRepository clientRepository = new ClientRepository();
 
-    private final List<Client> clients;
+    private List<Client> clients = null;
+    private volatile boolean isDataLoading = false;
 
     public ClientSearchService(ClientService clientService) {
         this.clientService = clientService;
-        clients = clientService.getClients();
+    }
+
+    public CompletableFuture<Void> loadData() {
+        if (isDataLoading) {
+            return CompletableFuture.completedFuture(null);
+        }
+        isDataLoading = true;
+        return CompletableFuture.allOf(
+                clientRepository.getEntities()
+                        .thenAccept(loadedClients -> clients = loadedClients)
+        ).whenComplete((res, ex) -> isDataLoading = false);
+    }
+
+    public boolean isDataLoading() {
+        return isDataLoading;
     }
 
     public List<Client> searchByName() {
@@ -59,4 +77,44 @@ public class ClientSearchService {
                 .collect(Collectors.toList());
     }
 
+    public Client searchClientForContract(int choice) {
+        List<Client> clientList;
+        switch (choice) {
+            case 1 -> {
+                clientList = searchByPhone();
+                if (!clientList.isEmpty()) return clientList.getFirst();
+                else System.out.println("Пользователь с таким телефоном не найден.");
+            }
+            case 2 -> {
+                clientList = searchByName();
+                if (!clientList.isEmpty()) {
+                    if (clientList.size() == 1) return clientList.getFirst();
+                    else {
+                        for (int i = 1; i <= clientList.size(); i++) System.out.println(i + ". " + clientList.get(i - 1));
+                        return clientList.get(requestIndex(clientList.size()) - 1);
+                    }
+                } else System.out.println("Пользователи с таким именем не найдены.");
+            }
+            case 3 -> {
+                clientList = searchByID();
+                if (!clientList.isEmpty()) return clientList.getFirst();
+                else System.out.println("Пользователь с таким ID не найден.");
+            }
+            default -> System.out.println("Неверный выбор!");
+        }
+        return null;
+    }
+
+    private int requestIndex(int size) {
+        int choice = -1;
+        while (choice == -1) {
+            System.out.println("Введите номер пользователя из списка: ");
+            choice = LeasingConsoleApp.readUserChoice();
+            if ((choice > size || choice < 1) && choice != -1) {
+                System.out.println("Выберите номер из списка");
+                choice = -1;
+            }
+        }
+        return choice;
+    }
 }

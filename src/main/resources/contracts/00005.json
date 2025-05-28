@@ -1,0 +1,82 @@
+{
+  "id" : 5,
+  "car" : {
+    "vin" : "XTB21099765432101",
+    "brand" : "Niva",
+    "model" : "Niva",
+    "year" : 2005,
+    "price" : 1000000,
+    "status" : "LEASED"
+  },
+  "client" : {
+    "id" : 5,
+    "name" : "G G G",
+    "passport" : "9999999999",
+    "phone" : "+79267534642"
+  },
+  "leaseTerm" : 15,
+  "initialPayment" : 300000,
+  "annualRate" : 11,
+  "status" : "ACTIVE",
+  "payments" : [ {
+    "id" : 372612993851167957,
+    "amount" : 50161.73,
+    "status" : "PAID"
+  }, {
+    "id" : 5428096813460088756,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 7256720952444290563,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 3351761106558177793,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 7179985646038495427,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 210367773974473484,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 726443029723522214,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 3842030579934151080,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 216382665865021144,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 3510180226361458925,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 8616087041035546134,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 4212062659802557887,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 5609024475223196749,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 8628851148051133178,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  }, {
+    "id" : 2085721125852227537,
+    "amount" : 50161.73,
+    "status" : "NOT_PAID"
+  } ]
+}
