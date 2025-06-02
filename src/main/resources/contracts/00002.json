@@ -5,66 +5,17 @@
     "brand" : "L",
     "model" : "V",
     "year" : 2023,
-    "price" : 1000,
+    "price" : 1000.00,
     "status" : "LEASED"
   },
   "client" : {
-    "id" : 1,
-    "name" : "Иванов Иван Иванович",
-    "passport" : "1234567890",
-    "phone" : "+79012345678"
+    "id" : 5,
+    "name" : "G G G",
+    "passport" : "9999999999",
+    "phone" : "+79267534642"
   },
   "leaseTerm" : 12,
-  "initialPayment" : 200,
-  "annualRate" : 15,
-  "status" : "ACTIVE",
-  "payments" : [ {
-    "id" : 7836209130121444646,
-    "amount" : 72.21,
-    "status" : "PAID"
-  }, {
-    "id" : 7310692612759882285,
-    "amount" : 72.21,
-    "status" : "NOT_PAID"
-  }, {
-    "id" : 9195045121812065165,
-    "amount" : 72.21,
-    "status" : "NOT_PAID"
-  }, {
-    "id" : 2958466709914533181,
-    "amount" : 72.21,
-    "status" : "NOT_PAID"
-  }, {
-    "id" : 1055146024734912975,
-    "amount" : 72.21,
-    "status" : "NOT_PAID"
-  }, {
-    "id" : 2603509633480959642,
-    "amount" : 72.21,
-    "status" : "NOT_PAID"
-  }, {
-    "id" : 5021912157608233449,
-    "amount" : 72.21,
-    "status" : "NOT_PAID"
-  }, {
-    "id" : 3724106073693381578,
-    "amount" : 72.21,
-    "status" : "NOT_PAID"
-  }, {
-    "id" : 4312606267878043542,
-    "amount" : 72.21,
-    "status" : "NOT_PAID"
-  }, {
-    "id" : 5057918255451790073,
-    "amount" : 72.21,
-    "status" : "NOT_PAID"
-  }, {
-    "id" : 8526503381837436626,
-    "amount" : 72.21,
-    "status" : "NOT_PAID"
-  }, {
-    "id" : 2833051332837709578,
-    "amount" : 72.21,
-    "status" : "NOT_PAID"
-  } ]
+  "initialPayment" : 500,
+  "annualRate" : 10,
+  "status" : "ACTIVE"
 }

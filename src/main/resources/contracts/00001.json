@@ -1,118 +1,21 @@
 {
   "id" : 1,
   "car" : {
-    "vin" : "1G1BL52P7TR115520",
-    "brand" : "Ladaa",
-    "model" : "Vestaa",
-    "year" : 2001,
-    "price" : 100000,
-    "status" : "LEASED"
+    "vin" : "XTA21099765432101",
+    "brand" : "L",
+    "model" : "V",
+    "year" : 2002,
+    "price" : 100000.00,
+    "status" : "AVAILABLE"
   },
   "client" : {
-    "id" : 2,
-    "name" : "Иванов Иван Петрович",
-    "passport" : "1234567891",
-    "phone" : "+79261234567"
+    "id" : 11,
+    "name" : "Test DB Client",
+    "passport" : "9876098765",
+    "phone" : "+79080980998"
   },
-  "leaseTerm" : 24,
+  "leaseTerm" : 12,
   "initialPayment" : 20000,
-  "annualRate" : 20,
-  "status" : "CLOSED",
-  "payments" : [ {
-    "id" : 8369609678155673955,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : 7396253365436645762,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : 8436197141143034207,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : 6127476338432270826,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : 7776727320991448256,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -5117507537802229411,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -1686727118686916225,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -8879611354686964658,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -6471163659702188289,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -4734907955953921269,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : 2280910043494296890,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : 8736139346236757515,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : 3794755192739404605,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -2849928574823183478,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -838921578316355370,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -4817566413477819817,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -939096018259275894,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -3649064545989777940,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -8492869824142194996,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -7684245149854775361,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -5992597471015620756,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -7442625306594604585,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : 4032549852680716877,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  }, {
-    "id" : -5667393447794596191,
-    "amount" : 4071.66,
-    "status" : "PAID"
-  } ]
+  "annualRate" : 10,
+  "status" : "CLOSED"
 }
