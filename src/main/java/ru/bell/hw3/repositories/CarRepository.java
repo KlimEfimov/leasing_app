@@ -136,6 +136,7 @@ public class CarRepository {
 
     public boolean isVinExist(String vin) {
         try(PreparedStatement statement = connection.prepareStatement(Queries.FIND_VIN)) {
+            statement.setString(1, vin);
             try (ResultSet resultSet = statement.executeQuery()) {
                 return resultSet.next();
             }

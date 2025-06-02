@@ -3,7 +3,7 @@ package ru.bell.hw3.util;
 import java.math.BigDecimal;
 
 public class Constants {
-    public static final String CONTRACTS_DIR_PATH = "src/main/resources/data_files/contracts/";
+    public static final String CONTRACTS_DIR_PATH = "src/main/resources/contracts/";
     public static final String DB_PROPERTIES_PATH = "src/main/resources/db/postgresql.properties";
     public static final String DB_CREATE_DB_PATH = "db/create_db.sql";
     public static final String DB_CREATE_TABLE_CARS_PATH = "db/create_table_cars.sql";
