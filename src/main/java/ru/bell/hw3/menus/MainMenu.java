@@ -1,5 +1,12 @@
 package ru.bell.hw3.menus;
 
+import ru.bell.hw3.repositories.CarRepository;
+import ru.bell.hw3.services.CarSearchService;
+import ru.bell.hw3.services.CarService;
+import ru.bell.hw3.util.DBConnection;
+
+import java.util.Scanner;
+
 public class MainMenu {
     public void showMainMenu() {
         System.out.println("\nГлавное меню");
@@ -14,19 +21,23 @@ public class MainMenu {
     public void processMainMenu(int choice) {
         switch (choice) {
             case 1 -> {
-                ru.bell.hw3.menus.CarMenu carMenu = new ru.bell.hw3.menus.CarMenu();
+                Scanner scanner = new Scanner(System.in);
+                CarRepository carRepository = new CarRepository(DBConnection.getConnection());
+                CarService carService = new CarService(scanner, carRepository);
+                CarSearchService carSearchService = new CarSearchService(carService);
+                CarMenu carMenu = new CarMenu(carService, carSearchService);
                 carMenu.showCarMenu();
             }
             case 2 -> {
-                ru.bell.hw3.menus.ClientMenu clientMenu = new ru.bell.hw3.menus.ClientMenu();
+                ClientMenu clientMenu = new ClientMenu();
                 clientMenu.showClientMenu();
             }
             case 3 -> {
-                ru.bell.hw3.menus.ContractMenu contractMenu = new ru.bell.hw3.menus.ContractMenu();
+                ContractMenu contractMenu = new ContractMenu();
                 contractMenu.showContractMenu();
             }
             case 4 -> {
-                ru.bell.hw3.menus.PaymentMenu paymentMenu = new ru.bell.hw3.menus.PaymentMenu();
+                PaymentMenu paymentMenu = new PaymentMenu();
                 paymentMenu.showPaymentMenu();
             }
             case 0 -> System.exit(0);

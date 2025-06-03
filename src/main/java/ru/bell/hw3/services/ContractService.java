@@ -7,6 +7,7 @@ import ru.bell.hw3.util.Constants;
 import ru.bell.hw3.menus.ClientMenu;
 import ru.bell.hw3.repositories.CarRepository;
 import ru.bell.hw3.repositories.PaymentRepository;
+import ru.bell.hw3.util.DBConnection;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -18,7 +19,7 @@ import java.util.stream.Collectors;
 
 public class ContractService {
     private final ContractRepository contractRepository = new ContractRepository();
-    private final CarRepository carRepository = new CarRepository();
+    private final CarRepository carRepository = new CarRepository(DBConnection.getConnection());
     private final PaymentRepository paymentRepository = new PaymentRepository();
     private final Scanner scanner = new Scanner(System.in);
 

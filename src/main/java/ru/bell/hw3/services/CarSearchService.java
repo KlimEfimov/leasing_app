@@ -2,14 +2,16 @@ package ru.bell.hw3.services;
 
 import ru.bell.hw3.entities.Car;
 import ru.bell.hw3.entities.CarStatus;
+import ru.bell.hw3.repositories.CarRepository;
+import ru.bell.hw3.util.DBConnection;
 
 import java.util.List;
 import java.util.Scanner;
 
 public class CarSearchService {
     private final Scanner scanner = new Scanner(System.in);
-    private final ru.bell.hw3.services.CarService carService;
-    private final ru.bell.hw3.repositories.CarRepository carRepository = new ru.bell.hw3.repositories.CarRepository();
+    private final CarService carService;
+    private final CarRepository carRepository = new CarRepository(DBConnection.getConnection());
 
     public CarSearchService(ru.bell.hw3.services.CarService carService) {
         this.carService = carService;

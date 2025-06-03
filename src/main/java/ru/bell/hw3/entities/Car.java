@@ -1,6 +1,7 @@
 package ru.bell.hw3.entities;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 public class Car {
 
@@ -78,5 +79,17 @@ public class Car {
                 + year + " г. - "
                 + price + " ₽ ("
                 + status.getDescription() + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Car car = (Car) o;
+        return year == car.year && Objects.equals(vin, car.vin) && Objects.equals(brand, car.brand) && Objects.equals(model, car.model) && Objects.equals(price, car.price) && status == car.status;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(vin, brand, model, year, price, status);
     }
 }

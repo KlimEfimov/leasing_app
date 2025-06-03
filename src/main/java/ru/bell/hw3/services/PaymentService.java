@@ -5,6 +5,7 @@ import ru.bell.hw3.repositories.ContractRepository;
 import ru.bell.hw3.util.Constants;
 import ru.bell.hw3.repositories.CarRepository;
 import ru.bell.hw3.repositories.PaymentRepository;
+import ru.bell.hw3.util.DBConnection;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -15,7 +16,7 @@ import java.util.stream.Collectors;
 public class PaymentService {
     private final ContractRepository contractRepository = new ContractRepository();
     private final PaymentRepository paymentRepository = new PaymentRepository();
-    private final CarRepository carRepository = new CarRepository();
+    private final CarRepository carRepository = new CarRepository(DBConnection.getConnection());
     private final ContractService contractService = new ContractService();
     private final Scanner scanner = new Scanner(System.in);
 

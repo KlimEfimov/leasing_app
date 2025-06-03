@@ -12,7 +12,13 @@ import java.util.Optional;
 
 public class CarRepository {
 
-    private final Connection connection = DBConnection.getConnection();
+//    private final Connection connection = DBConnection.getConnection();
+
+    private final Connection connection;
+
+    public CarRepository(Connection connection) {
+        this.connection = connection;
+    }
 
     public List<Car> findAll() {
         List<Car> cars = new ArrayList<>();

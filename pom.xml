@@ -13,6 +13,7 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.9.3</junit.version>
+        <mockito.version>5.11.0</mockito.version>
         <jackson.version>2.19.0</jackson.version>
         <postgresql.driver.version>42.6.0</postgresql.driver.version>
 <!--        <postgresql.driver.version>42.7.6</postgresql.driver.version>-->
@@ -31,12 +32,22 @@
             <version>${jackson.version}</version>
         </dependency>
         <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>${mockito.version}</version> <!-- или актуальная версия -->
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <version>${mockito.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <version>${postgresql.driver.version}</version>
         </dependency>
-
-
 
     </dependencies>
 

@@ -2,14 +2,25 @@ package ru.bell.hw3.menus;
 
 import ru.bell.hw3.LeasingConsoleApp;
 import ru.bell.hw3.entities.Car;
+import ru.bell.hw3.repositories.CarRepository;
+import ru.bell.hw3.services.CarSearchService;
+import ru.bell.hw3.services.CarService;
+import ru.bell.hw3.util.DBConnection;
 import ru.bell.hw3.util.DBInitializer;
 
 import java.util.List;
+import java.util.Scanner;
 
 public class CarMenu {
 
-    private final ru.bell.hw3.services.CarService carService = new ru.bell.hw3.services.CarService();
-    private final ru.bell.hw3.services.CarSearchService carSearchService = new ru.bell.hw3.services.CarSearchService(carService);
+    private final CarService carService;
+    private final CarSearchService carSearchService;
+
+
+    public CarMenu(CarService carService, CarSearchService carSearchService) {
+        this.carService = carService;
+        this.carSearchService = carSearchService;
+    }
 
     public void showCarMenu() {
         while (true) {

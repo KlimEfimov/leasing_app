@@ -5,14 +5,19 @@ import ru.bell.hw3.entities.Car;
 import ru.bell.hw3.entities.CarStatus;
 import ru.bell.hw3.util.Constants;
 import ru.bell.hw3.repositories.CarRepository;
+import ru.bell.hw3.util.DBConnection;
 
 import java.math.BigDecimal;
 import java.util.Scanner;
 
 public class CarService {
+    private final CarRepository carRepository;
+    private final Scanner scanner;
 
-    private final CarRepository carRepository = new CarRepository();
-    private final Scanner scanner = new Scanner(System.in);
+    public CarService(Scanner scanner, CarRepository carRepository) {
+        this.scanner = scanner;
+        this.carRepository = carRepository;
+    }
 
     public void addCar() {
         Car car = new Car(
@@ -30,7 +35,7 @@ public class CarService {
         for (Car car : carRepository.findAll()) System.out.println(car);
     }
 
-    private String requestVin() {
+    public String requestVin() {
         String vin = "";
         String aux;
         while (vin.equals("")) {
@@ -68,7 +73,7 @@ public class CarService {
         return year;
     }
 
-    private BigDecimal requestPrice() {
+    public BigDecimal requestPrice() {
         BigDecimal price = BigDecimal.ZERO;
         String aux;
         while (price.compareTo(BigDecimal.ZERO) <= 0) {
