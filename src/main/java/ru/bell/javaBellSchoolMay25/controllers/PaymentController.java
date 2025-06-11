@@ -36,9 +36,4 @@ public class PaymentController {
         return ResponseEntity.ok(paymentService.getByContractId(number));
 
     }
-
-    @GetMapping("/clear")
-    public int clearPayments() {
-        return paymentService.clearPayments();
-    }
 }

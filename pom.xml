@@ -31,7 +31,6 @@
 		<postgresql.driver.version>42.7.2</postgresql.driver.version>
 		<jackson.version>2.19.0</jackson.version>
 		<mapstruct.version>1.5.5.Final</mapstruct.version>
-<!--		<lombok.version>1.18.38</lombok.version>-->
 	</properties>
 	<dependencies>
 		<dependency>
@@ -79,16 +78,6 @@
 			<version>${mapstruct.version}</version>
 			<scope>provided</scope>
 		</dependency>
-<!--		<dependency>-->
-<!--			<groupId>org.projectlombok</groupId>-->
-<!--			<artifactId>lombok</artifactId>-->
-<!--			<scope>provided</scope>-->
-<!--		</dependency>-->
-		<!--		<dependency>-->
-<!--			<groupId>org.projectlombok</groupId>-->
-<!--			<artifactId>lombok</artifactId>-->
-<!--			<scope>provided</scope>-->
-<!--		</dependency>-->
 	</dependencies>
 
 
