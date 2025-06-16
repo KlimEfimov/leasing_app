@@ -16,7 +16,6 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Stream;
 
 @Component
@@ -26,6 +25,8 @@ public class ContractRepository {
     public LeasingContract saveContract(LeasingContract contract) {
         try {
             mapper.enable(SerializationFeature.INDENT_OUTPUT);
+            File folder = new File(Constants.CONTRACTS_DIR_PATH);
+            if (!folder.exists()) folder.mkdirs();
             String fullPath = Constants.CONTRACTS_DIR_PATH + ContractService.generateFileName(contract.getId()) + ".json";
             File file = new File(fullPath);
             mapper.writeValue(file, contract);
@@ -91,9 +92,10 @@ public class ContractRepository {
         return null;
     }
 
-
     public List<String> loadContractsNames() {
         File contractsDir = new File(Constants.CONTRACTS_DIR_PATH);
-        return Arrays.stream(Objects.requireNonNull(contractsDir.list())).sorted().toList();
+        String[] namesArray = contractsDir.list();
+        if (namesArray == null) return List.of();
+        return Arrays.stream(namesArray).sorted().toList();
     }
 }
