@@ -12,7 +12,10 @@ public class YearValidator implements ConstraintValidator<ValidYear, String> {
 
     @Override
     public boolean isValid(String year, ConstraintValidatorContext constraintValidatorContext) {
-        SimpleYearValidator yearValidator = new SimpleYearValidator();
-        return yearValidator.isYearValid(year);
+        if (year == null || year.isEmpty() || !year.matches(Constants.POSITIVE_INT)) return false;
+        int yearInt = Integer.parseInt(year);
+//        System.out.println("Year: " + yearInt);
+//        System.out.println(yearInt >= Constants.MIN_MANUFACTURING_YEAR && yearInt <= Constants.MAX_MANUFACTURING_YEAR);
+        return yearInt >= Constants.MIN_MANUFACTURING_YEAR && yearInt <= Constants.MAX_MANUFACTURING_YEAR;
     }
 }

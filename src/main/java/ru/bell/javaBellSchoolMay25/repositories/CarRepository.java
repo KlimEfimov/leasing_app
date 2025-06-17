@@ -8,4 +8,16 @@ import java.util.List;
 
 public interface CarRepository extends JpaRepository<Car, String> {
     List<Car> findAllByStatus(CarStatus status);
+
+    List<Car> findByVinContainingIgnoreCase(String value);
+
+    List<Car> findByBrandContainingIgnoreCase(String value);
+
+    List<Car> findByModelContainingIgnoreCase(String value);
+
+    List<Car> findByYear(int i);
+
+    List<Car> findByStatus(CarStatus carStatus);
+
+    boolean existsByVin(String vin);
 }

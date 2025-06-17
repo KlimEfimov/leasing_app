@@ -4,7 +4,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import ru.bell.javaBellSchoolMay25.entities.Car;
 import ru.bell.javaBellSchoolMay25.entities.CarStatus;
+import ru.bell.javaBellSchoolMay25.entities.dto.CarCreateDto;
+import ru.bell.javaBellSchoolMay25.entities.dto.CarResponseDto;
+import ru.bell.javaBellSchoolMay25.mappers.CarMapper;
 import ru.bell.javaBellSchoolMay25.repositories.CarRepository;
+import ru.bell.javaBellSchoolMay25.validation.car.CarCreateValidator;
+import ru.bell.javaBellSchoolMay25.validation.car.CarSearchValidator;
 
 import java.util.List;
 
@@ -13,24 +18,38 @@ import java.util.List;
 public class CarService {
 
     private final CarRepository carRepository;
+    private final CarSearchValidator carSearchValidator;
+    private final CarCreateValidator carCreateValidator;
+    private final CarMapper carMapper;
 
-    public List<Car> getAllCars() {
-        return carRepository.findAll();
+    public List<CarResponseDto> getAll() {
+        return carRepository.findAll().stream().map(carMapper::mapToResponseDto).toList();
     }
 
-    public List<Car> getAllAvailableCars() {
-        return carRepository.findAllByStatus(CarStatus.AVAILABLE);
+    public List<CarResponseDto> getAllAvailable() {
+        return carRepository.findAllByStatus(CarStatus.AVAILABLE).stream().map(carMapper::mapToResponseDto).toList();
     }
 
+    public List<CarResponseDto> search(String attribute, String value) {
+        carSearchValidator.validateAttribute(attribute);
+        carSearchValidator.validateValue(attribute, value);
+        return switch (attribute.toLowerCase()) {
+            case "vin" -> carRepository.findByVinContainingIgnoreCase(value).stream().map(carMapper::mapToResponseDto).toList();
+            case "brand" -> carRepository.findByBrandContainingIgnoreCase(value).stream().map(carMapper::mapToResponseDto).toList();
+            case "model" -> carRepository.findByModelContainingIgnoreCase(value).stream().map(carMapper::mapToResponseDto).toList();
+            case "year" -> carRepository.findByYear(Integer.parseInt(value)).stream().map(carMapper::mapToResponseDto).toList();
+            case "status" -> carRepository.findByStatus(CarStatus.valueOf(value.toUpperCase())).stream().map(carMapper::mapToResponseDto).toList();
+            default -> throw new IllegalArgumentException("Unsupported search attribute: " + attribute);
+        };
+    }
 
-
-
-
-
+    public CarResponseDto save(CarCreateDto carCreateDto) {
+        Car car = carMapper.mapToEntity(carCreateDto);
+        carCreateValidator.validateForCreate(car);
+        return carMapper.mapToResponseDto(carRepository.save(car));
+    }
 
     public static String formatPrice(String price) {
         return price.replaceAll(" ", "").replaceAll(",", ".");
     }
-
-
 }
