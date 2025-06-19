@@ -2,12 +2,14 @@ package ru.bell.javaBellSchoolMay25.entities;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "contracts")
 @Data
+@EqualsAndHashCode
 public class Contract {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,9 +31,6 @@ public class Contract {
 
     @Column(nullable = false, precision = 5, scale = 2)
     private BigDecimal annualRate;
-
-    @Column(precision = 12, scale = 2)
-    private BigDecimal monthlyPayment;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

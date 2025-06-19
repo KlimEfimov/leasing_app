@@ -1,6 +1,10 @@
 package ru.bell.javaBellSchoolMay25.util;
 
+import java.math.BigDecimal;
+
 public class Constants {
+
+    public static final String CONTRACTS_DIR_PATH = "src/main/resources/contracts/";
 
     public static final String VIN_REGEX = "[A-Z0-9]{17}";
     public static final String PASSPORT_REGEX = "\\d{10}";
@@ -10,5 +14,9 @@ public class Constants {
 
     public static final int MIN_MANUFACTURING_YEAR = 2000;
     public static final int MAX_MANUFACTURING_YEAR = 2025;
+    public static final BigDecimal MIN_INITIAL_PAYMENT = new BigDecimal("0.1");
+    public static final int MAX_ANNUAL_RATE = 50;
+    public static final int MIN_LEASE_TERM = 2;
+    public static final int MAX_LEASE_TERM = 120;
 
 }

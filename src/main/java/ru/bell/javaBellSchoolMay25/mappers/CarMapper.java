@@ -3,8 +3,8 @@ package ru.bell.javaBellSchoolMay25.mappers;
 import org.springframework.stereotype.Component;
 import ru.bell.javaBellSchoolMay25.entities.Car;
 import ru.bell.javaBellSchoolMay25.entities.CarStatus;
-import ru.bell.javaBellSchoolMay25.entities.dto.CarCreateDto;
-import ru.bell.javaBellSchoolMay25.entities.dto.CarResponseDto;
+import ru.bell.javaBellSchoolMay25.entities.dto.request.CarCreateDto;
+import ru.bell.javaBellSchoolMay25.entities.dto.response.CarResponseDto;
 import ru.bell.javaBellSchoolMay25.services.CarService;
 
 import java.math.BigDecimal;
@@ -33,6 +33,4 @@ public class CarMapper {
                 car.getStatus() == CarStatus.AVAILABLE ? "Доступен" : "В лизинге"
         );
     }
-
-
 }

@@ -4,9 +4,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import ru.bell.javaBellSchoolMay25.validation.car.ValidPrice;
 import ru.bell.javaBellSchoolMay25.validation.car.ValidVin;
-import ru.bell.javaBellSchoolMay25.validation.car.ValidYear;
 
 import java.math.BigDecimal;
 
@@ -28,11 +26,9 @@ public class Car {
     private String model;
 
     @Column(nullable = false)
-//    @ValidYear
     private int year;
 
-    @Column(nullable = false, precision = 12, scale = 2)  // check precision
-//    @ValidPrice
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal price;
 
     @Enumerated(EnumType.STRING)

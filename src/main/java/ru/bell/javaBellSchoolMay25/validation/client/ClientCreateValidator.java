@@ -2,11 +2,9 @@ package ru.bell.javaBellSchoolMay25.validation.client;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-import ru.bell.javaBellSchoolMay25.entities.Car;
 import ru.bell.javaBellSchoolMay25.entities.Client;
 import ru.bell.javaBellSchoolMay25.exceptions.DuplicatePassportException;
 import ru.bell.javaBellSchoolMay25.exceptions.DuplicatePhoneException;
-import ru.bell.javaBellSchoolMay25.exceptions.DuplicateVinException;
 import ru.bell.javaBellSchoolMay25.repositories.ClientRepository;
 import ru.bell.javaBellSchoolMay25.services.ClientService;
 
@@ -25,5 +23,4 @@ public class ClientCreateValidator {
             throw new DuplicatePhoneException(client.getPhone());
         }
     }
-
 }

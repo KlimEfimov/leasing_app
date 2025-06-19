@@ -1,21 +1,12 @@
 package ru.bell.javaBellSchoolMay25.services;
 
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-import ru.bell.javaBellSchoolMay25.entities.Car;
-import ru.bell.javaBellSchoolMay25.entities.CarStatus;
 import ru.bell.javaBellSchoolMay25.entities.Client;
-import ru.bell.javaBellSchoolMay25.entities.dto.CarCreateDto;
-import ru.bell.javaBellSchoolMay25.entities.dto.CarResponseDto;
-import ru.bell.javaBellSchoolMay25.entities.dto.ClientCreateDto;
-import ru.bell.javaBellSchoolMay25.entities.dto.ClientResponseDto;
-import ru.bell.javaBellSchoolMay25.mappers.CarMapper;
+import ru.bell.javaBellSchoolMay25.entities.dto.request.ClientCreateDto;
+import ru.bell.javaBellSchoolMay25.entities.dto.response.ClientResponseDto;
 import ru.bell.javaBellSchoolMay25.mappers.ClientMapper;
-import ru.bell.javaBellSchoolMay25.repositories.CarRepository;
 import ru.bell.javaBellSchoolMay25.repositories.ClientRepository;
-import ru.bell.javaBellSchoolMay25.validation.car.CarCreateValidator;
-import ru.bell.javaBellSchoolMay25.validation.car.CarSearchValidator;
 import ru.bell.javaBellSchoolMay25.validation.client.ClientCreateValidator;
 import ru.bell.javaBellSchoolMay25.validation.client.ClientSearchValidator;
 
@@ -35,12 +26,8 @@ public class ClientService {
     }
 
     public List<ClientResponseDto> search(String attribute, String value) {
-        System.out.println("attribute: " + attribute);
-        System.out.println("value: " + value);
         clientSearchValidator.validateAttribute(attribute);
-        System.out.println("Attribute Validation complete");
         clientSearchValidator.validateValue(attribute, value);
-        System.out.println("Validation complete");
 
         return switch (attribute.toLowerCase()) {
             case "id" -> clientRepository

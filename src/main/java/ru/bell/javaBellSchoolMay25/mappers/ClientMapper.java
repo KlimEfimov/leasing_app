@@ -1,17 +1,10 @@
 package ru.bell.javaBellSchoolMay25.mappers;
 
 import org.springframework.stereotype.Component;
-import ru.bell.javaBellSchoolMay25.entities.Car;
-import ru.bell.javaBellSchoolMay25.entities.CarStatus;
 import ru.bell.javaBellSchoolMay25.entities.Client;
-import ru.bell.javaBellSchoolMay25.entities.dto.CarCreateDto;
-import ru.bell.javaBellSchoolMay25.entities.dto.CarResponseDto;
-import ru.bell.javaBellSchoolMay25.entities.dto.ClientCreateDto;
-import ru.bell.javaBellSchoolMay25.entities.dto.ClientResponseDto;
-import ru.bell.javaBellSchoolMay25.services.CarService;
+import ru.bell.javaBellSchoolMay25.entities.dto.request.ClientCreateDto;
+import ru.bell.javaBellSchoolMay25.entities.dto.response.ClientResponseDto;
 import ru.bell.javaBellSchoolMay25.services.ClientService;
-
-import java.math.BigDecimal;
 
 @Component
 public class ClientMapper {
@@ -32,6 +25,4 @@ public class ClientMapper {
                 client.getPhone()
         );
     }
-
-
 }

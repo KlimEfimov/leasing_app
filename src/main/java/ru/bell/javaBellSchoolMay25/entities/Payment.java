@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "payments")
 @Data
-public class Payment {
+public class Payment implements Comparable<Payment> {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long paymentNumber;
@@ -23,4 +23,9 @@ public class Payment {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private PaymentStatus status;
+
+    @Override
+    public int compareTo(Payment o) {
+        return Long.compare(this.paymentNumber, o.paymentNumber);
+    }
 }

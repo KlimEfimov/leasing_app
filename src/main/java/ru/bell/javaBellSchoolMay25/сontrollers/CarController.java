@@ -5,10 +5,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ru.bell.javaBellSchoolMay25.entities.Car;
-import ru.bell.javaBellSchoolMay25.entities.dto.CarCreateDto;
-import ru.bell.javaBellSchoolMay25.entities.dto.CarResponseDto;
-import ru.bell.javaBellSchoolMay25.mappers.CarMapper;
+import ru.bell.javaBellSchoolMay25.entities.dto.request.CarCreateDto;
+import ru.bell.javaBellSchoolMay25.entities.dto.response.CarResponseDto;
 import ru.bell.javaBellSchoolMay25.services.CarService;
 
 import java.util.List;
@@ -19,7 +17,6 @@ import java.util.List;
 public class CarController {
 
     private final CarService carService;
-//    private final CarMapper carMapper;
 
     @PostMapping
     public ResponseEntity<CarResponseDto> create(@RequestBody @Valid CarCreateDto carCreateDto) {

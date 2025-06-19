@@ -1,4 +1,4 @@
-package ru.bell.javaBellSchoolMay25.entities.dto;
+package ru.bell.javaBellSchoolMay25.entities.dto.response;
 
 public record CarResponseDto(
         String vin,

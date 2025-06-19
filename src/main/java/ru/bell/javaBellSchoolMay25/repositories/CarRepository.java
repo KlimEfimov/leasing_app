@@ -5,6 +5,7 @@ import ru.bell.javaBellSchoolMay25.entities.Car;
 import ru.bell.javaBellSchoolMay25.entities.CarStatus;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface CarRepository extends JpaRepository<Car, String> {
     List<Car> findAllByStatus(CarStatus status);
@@ -20,4 +21,6 @@ public interface CarRepository extends JpaRepository<Car, String> {
     List<Car> findByStatus(CarStatus carStatus);
 
     boolean existsByVin(String vin);
+
+    Optional<Car> findByVin(String vin);
 }

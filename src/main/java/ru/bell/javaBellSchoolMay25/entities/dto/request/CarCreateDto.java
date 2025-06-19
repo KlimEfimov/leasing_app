@@ -1,4 +1,4 @@
-package ru.bell.javaBellSchoolMay25.entities.dto;
+package ru.bell.javaBellSchoolMay25.entities.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

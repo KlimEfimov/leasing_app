@@ -43,8 +43,4 @@ public class CarSearchValidator {
                 break;
         }
     }
-
-
-
-
 }
