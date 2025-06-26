@@ -1,9 +1,10 @@
-package ru.bell.javaBellSchoolMay25.сontrollers;
+package ru.bell.javaBellSchoolMay25.controllers;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import ru.bell.javaBellSchoolMay25.entities.dto.request.ClientCreateDto;
 import ru.bell.javaBellSchoolMay25.entities.dto.response.ClientResponseDto;
@@ -21,11 +22,13 @@ public class ClientController {
     private final ClientService clientService;
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<List<ClientResponseDto>> findAll() {
         return ResponseEntity.ok(clientService.getAll());
     }
 
     @GetMapping("/search")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<List<ClientResponseDto>> searchByAttribute(
             @RequestHeader("X-Search-Attribute") String attribute,
             @RequestHeader("X-Search-Value") String value) {
@@ -39,6 +42,7 @@ public class ClientController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ClientResponseDto> create(@RequestBody @Valid ClientCreateDto clientCreateDto) {
         ClientResponseDto savedClient = clientService.save(clientCreateDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedClient);
