@@ -1,6 +1,8 @@
 package ru.bell.javaBellSchoolMay25.services;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.core.AmqpTemplate;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import ru.bell.javaBellSchoolMay25.entities.Client;
 import ru.bell.javaBellSchoolMay25.entities.dto.request.ClientCreateDto;
@@ -20,6 +22,12 @@ public class ClientService {
     private final ClientSearchValidator clientSearchValidator;
     private final ClientCreateValidator clientCreateValidator;
     private final ClientMapper clientMapper;
+    private final AmqpTemplate amqpTemplate;
+
+    @Value("${spring.rabbitmq.template.exchange}")
+    private final String exchangeName;
+    @Value("${rabbitmq.routing-key.client}")
+    private final String clientRoutingKey;
 
     public List<ClientResponseDto> getAll() {
         return clientRepository.findAll().stream().map(clientMapper::mapToResponseDto).toList();
@@ -54,10 +62,16 @@ public class ClientService {
         };
     }
 
-    public ClientResponseDto save(ClientCreateDto clientCreateDto) {
+//    public ClientResponseDto save(ClientCreateDto clientCreateDto) {
+//        Client client = clientMapper.mapToEntity(clientCreateDto);
+//        clientCreateValidator.validateForCreate(client);
+//        return clientMapper.mapToResponseDto(clientRepository.save(client));
+//    }
+
+    public void save(ClientCreateDto clientCreateDto) {
         Client client = clientMapper.mapToEntity(clientCreateDto);
         clientCreateValidator.validateForCreate(client);
-        return clientMapper.mapToResponseDto(clientRepository.save(client));
+        amqpTemplate.convertAndSend(exchangeName, clientRoutingKey, client);
     }
 
     public static String formatPassport(String passport) {

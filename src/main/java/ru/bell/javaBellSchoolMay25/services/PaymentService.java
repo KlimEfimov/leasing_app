@@ -1,6 +1,8 @@
 package ru.bell.javaBellSchoolMay25.services;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.core.AmqpTemplate;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import ru.bell.javaBellSchoolMay25.entities.Contract;
 import ru.bell.javaBellSchoolMay25.entities.Payment;
@@ -26,17 +28,23 @@ public class PaymentService {
     private final PaymentRegisterValidator paymentRegisterValidator;
     private final ContractService contractService;
     private final PaymentMapper paymentMapper;
+    private final AmqpTemplate amqpTemplate;
+
+    @Value("${spring.rabbitmq.template.exchange}")
+    private final String exchangeName;
+    @Value("${rabbitmq.routing-key.payment}")
+    private final String paymentRoutingKey;
 
     public void generatePayments(ContractResponseDto contractResponseDto) {
         int term = Integer.parseInt(contractResponseDto.leaseTermMonths());
         Contract contract = contractMapper.mapToEntity(contractResponseDto);
-        BigDecimal amount = ContractService.calculateInitialPayment(contract);
+        BigDecimal amount = ContractService.calculateMonthlyPayment(contract);
         for (int i = 0; i < term; i++) {
             Payment payment = new Payment();
             payment.setContract(contract);
             payment.setAmount(amount);
             payment.setStatus(PaymentStatus.NOT_PAID);
-            paymentRepository.save(payment);
+            amqpTemplate.convertAndSend(exchangeName, paymentRoutingKey, payment);
         }
     }
 
@@ -56,8 +64,7 @@ public class PaymentService {
     }
 
     public List<PaymentResponseDto> getByContractId(Long contractId) {
-        List<Payment> payments = paymentRepository.findAllByContract_ContractNumber(contractId).stream().sorted().toList();
-        return paymentRepository.findAllByContract_ContractNumber(contractId).stream().map(paymentMapper::mapToResponseDto).toList();
+        return paymentRepository.findAllByContract_ContractNumber(contractId).stream().sorted().map(paymentMapper::mapToResponseDto).toList();
     }
 
     private Payment findFirstUnpaid(List<Payment> payments) {

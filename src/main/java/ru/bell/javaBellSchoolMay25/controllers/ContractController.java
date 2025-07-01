@@ -8,6 +8,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import ru.bell.javaBellSchoolMay25.entities.dto.request.ContractCreateDto;
 import ru.bell.javaBellSchoolMay25.entities.dto.response.ContractResponseDto;
+import ru.bell.javaBellSchoolMay25.entities.dto.response.SaveResponseDto;
 import ru.bell.javaBellSchoolMay25.services.ContractService;
 import ru.bell.javaBellSchoolMay25.services.PaymentService;
 import ru.bell.javaBellSchoolMay25.util.Constants;
@@ -24,10 +25,9 @@ public class ContractController {
 
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<ContractResponseDto> create(@RequestBody @Valid ContractCreateDto contractCreateDto) {
-        ContractResponseDto responseDto = contractService.save(contractCreateDto);
-        paymentService.generatePayments(responseDto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(responseDto);
+    public ResponseEntity<SaveResponseDto> create(@RequestBody @Valid ContractCreateDto contractCreateDto) {
+        contractService.save(contractCreateDto);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(new SaveResponseDto("New contract is accepted for processing"));
     }
 
     @GetMapping("/active")

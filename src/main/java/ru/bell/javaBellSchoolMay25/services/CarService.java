@@ -1,6 +1,8 @@
 package ru.bell.javaBellSchoolMay25.services;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.core.AmqpTemplate;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import ru.bell.javaBellSchoolMay25.entities.Car;
 import ru.bell.javaBellSchoolMay25.entities.CarStatus;
@@ -21,6 +23,13 @@ public class CarService {
     private final CarSearchValidator carSearchValidator;
     private final CarCreateValidator carCreateValidator;
     private final CarMapper carMapper;
+    private final AmqpTemplate amqpTemplate;
+
+    @Value("${spring.rabbitmq.template.exchange}")
+    private final String exchangeName;
+    @Value("${rabbitmq.routing-key.car}")
+    private final String carRoutingKey;
+
 
     public List<CarResponseDto> getAll() {
         return carRepository.findAll().stream().map(carMapper::mapToResponseDto).toList();
@@ -43,10 +52,10 @@ public class CarService {
         };
     }
 
-    public CarResponseDto save(CarCreateDto carCreateDto) {
+    public void save(CarCreateDto carCreateDto) {
         Car car = carMapper.mapToEntity(carCreateDto);
         carCreateValidator.validateForCreate(car);
-        return carMapper.mapToResponseDto(carRepository.save(car));
+        amqpTemplate.convertAndSend(exchangeName, carRoutingKey, car);
     }
 
     public static String formatPrice(String price) {

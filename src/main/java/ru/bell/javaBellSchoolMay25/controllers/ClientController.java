@@ -8,6 +8,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import ru.bell.javaBellSchoolMay25.entities.dto.request.ClientCreateDto;
 import ru.bell.javaBellSchoolMay25.entities.dto.response.ClientResponseDto;
+import ru.bell.javaBellSchoolMay25.entities.dto.response.SaveResponseDto;
 import ru.bell.javaBellSchoolMay25.services.ClientService;
 
 import java.net.URLDecoder;
@@ -43,9 +44,9 @@ public class ClientController {
 
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<ClientResponseDto> create(@RequestBody @Valid ClientCreateDto clientCreateDto) {
-        ClientResponseDto savedClient = clientService.save(clientCreateDto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedClient);
+    public ResponseEntity<SaveResponseDto> create(@RequestBody @Valid ClientCreateDto clientCreateDto) {
+        clientService.save(clientCreateDto);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(new SaveResponseDto("New client is accepted for processing"));
     }
 
     public static boolean isUrlEncoded(String value) {

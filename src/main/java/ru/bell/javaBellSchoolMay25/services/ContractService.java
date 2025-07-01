@@ -1,6 +1,8 @@
 package ru.bell.javaBellSchoolMay25.services;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.core.AmqpTemplate;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import ru.bell.javaBellSchoolMay25.entities.Car;
 import ru.bell.javaBellSchoolMay25.entities.CarStatus;
@@ -27,18 +29,24 @@ public class ContractService {
     private final ContractFileRepository contractFileRepository;
     private final CarRepository carRepository;
     private final ContractMapper contractMapper;
+    private final AmqpTemplate amqpTemplate;
+
+    @Value("${spring.rabbitmq.template.exchange}")
+    private final String exchangeName;
+    @Value("${rabbitmq.routing-key.contract}")
+    private final String contractRoutingKey;
+    @Value("${rabbitmq.routing-key.car}")
+    private final String carRoutingKey;
 
 
-    public ContractResponseDto save(ContractCreateDto contractCreateDto) {
+    public void save(ContractCreateDto contractCreateDto) {
         contractCreateValidator.validateForCreate(contractCreateDto);
         Contract contract = contractMapper.mapToEntity(contractCreateDto);
         contract.setStatus(ContractStatus.ACTIVE);
-        Contract saved = contractRepository.save(contract);
-        Car car = carRepository.findByVin(saved.getCar().getVin()).orElseThrow();
+        amqpTemplate.convertAndSend(exchangeName, contractRoutingKey, contract);
+        Car car = carRepository.findByVin(contract.getCar().getVin()).orElseThrow();
         car.setStatus(CarStatus.LEASED);
-        carRepository.save(car);
-        contractFileRepository.save(saved);
-        return contractMapper.mapToResponseDto(saved, calculateInitialPayment(saved));
+        amqpTemplate.convertAndSend(exchangeName, carRoutingKey, car);
     }
 
     public List<ContractResponseDto> getAllActive() {
@@ -49,7 +57,7 @@ public class ContractService {
         }
         return activeContracts
                 .stream()
-                .map(contract -> contractMapper.mapToResponseDto(contract, calculateInitialPayment(contract)))
+                .map(contract -> contractMapper.mapToResponseDto(contract, calculateMonthlyPayment(contract)))
                 .toList();
     }
 
@@ -61,11 +69,11 @@ public class ContractService {
         }
         return clientContracts
                 .stream()
-                .map(contract -> contractMapper.mapToResponseDto(contract, calculateInitialPayment(contract)))
+                .map(contract -> contractMapper.mapToResponseDto(contract, calculateMonthlyPayment(contract)))
                 .toList();
     }
 
-    public static BigDecimal calculateInitialPayment(Contract contract) {
+    public static BigDecimal calculateMonthlyPayment(Contract contract) {
         BigDecimal carPrice = contract.getCar().getPrice();
         BigDecimal loanAmount = carPrice.subtract(contract.getInitialPayment());
         BigDecimal monthlyRate = contract.getAnnualRate()
@@ -88,7 +96,7 @@ public class ContractService {
         carRepository.save(car);
         Contract saved = contractRepository.save(contract);
         contractFileRepository.save(saved);
-        return contractMapper.mapToResponseDto(saved, calculateInitialPayment(saved));
+        return contractMapper.mapToResponseDto(saved, calculateMonthlyPayment(saved));
 
     }
 

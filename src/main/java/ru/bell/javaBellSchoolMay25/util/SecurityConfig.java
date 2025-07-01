@@ -1,4 +1,4 @@
-package ru.bell.javaBellSchoolMay25.security;
+package ru.bell.javaBellSchoolMay25.util;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

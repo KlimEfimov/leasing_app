@@ -8,6 +8,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import ru.bell.javaBellSchoolMay25.entities.dto.request.CarCreateDto;
 import ru.bell.javaBellSchoolMay25.entities.dto.response.CarResponseDto;
+import ru.bell.javaBellSchoolMay25.entities.dto.response.SaveResponseDto;
 import ru.bell.javaBellSchoolMay25.services.CarService;
 
 import java.util.List;
@@ -21,9 +22,9 @@ public class CarController {
 
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<CarResponseDto> create(@RequestBody @Valid CarCreateDto carCreateDto) {
-        CarResponseDto savedCar = carService.save(carCreateDto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedCar);
+    public ResponseEntity<SaveResponseDto> create(@RequestBody @Valid CarCreateDto carCreateDto) {
+        carService.save(carCreateDto);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(new SaveResponseDto("New car is accepted for processing"));
     }
 
     @GetMapping
